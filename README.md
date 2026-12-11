@@ -41,9 +41,9 @@ Maya and all pathway records in this repository are fictional demonstration data
 MIT
 
 
-## NVIDIA × Nebius HVAC demonstration
+## NVIDIA Nemotron career specialties
 
-This addition provides a server-side NVIDIA Nemotron adapter and an ordinary-browser HVAC exploration flow. It sends only the fixed synthetic Maya profile and a reviewed O*NET occupation snapshot. The model proposes an exploration plan; local program availability, entry requirements, funding and vacancies remain unverified. No connection to Bodha assessments or PACTI production records is included.
+This addition provides a server-side NVIDIA Nemotron adapter and an ordinary-browser exploration flow for HVAC, Energy, and Healthcare Support. Each specialty sends a fixed synthetic profile and reviewed O*NET occupation snapshots. Healthcare Support covers career and training exploration. The model proposes an exploration plan; local program availability, entry requirements, funding and vacancies remain unverified. No connection to Bodha assessments or PACTI production records is included.
 
 Requires Node 22.12+ (or Node 24):
 
@@ -56,7 +56,7 @@ npm run build
 npm run server
 ```
 
-Open http://127.0.0.1:8787. Click **Generate HVAC plan with NVIDIA**, review the evidence and mentor questions, then save the plan and reload. Saving is local to this browser and device; it is not a PACTI account save. No key means an explicit unavailable message; there is no simulated NVIDIA response. The existing three matching cards remain clearly fictional.
+Open http://127.0.0.1:8787. Choose a specialty, compare the Energy or Healthcare Support roles and first step, then use **Generate … plan with NVIDIA** to create a four-week plan. Review the evidence and mentor questions, then save the plan and reload. Saving is local to this browser and device; it is not a PACTI account save. No key means an explicit unavailable message; there is no simulated NVIDIA response. The existing three matching cards remain clearly fictional.
 
 For development, run `npm run server` and `npm run dev` in separate terminals. Vite proxies `/api` to the local server. Check `npm run test:server` as well as the existing checks.
 

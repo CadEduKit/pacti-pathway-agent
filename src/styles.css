@@ -9,3 +9,23 @@
 .plan-result a { color: #174b3f; text-decoration: underline; }
 .plan-result .pill { display: block; overflow-wrap: anywhere; }
 @media(max-width:600px) { .hvac-demo { padding: 1rem; } }
+
+.specialty-select {
+  display: block;
+  margin: .5rem 0 1rem;
+  max-width: 100%;
+  padding: .55rem .7rem;
+  border: 1px solid #64748b;
+  border-radius: .5rem;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+}
+
+.specialty-roles {
+  padding-inline-start: 1.25rem;
+}
+
+.specialty-roles p {
+  margin: .2rem 0 .75rem;
+}

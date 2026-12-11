@@ -1,0 +1,103 @@
+{
+  "hvac": {
+    "title": "HVAC",
+    "pathway": "HVAC exploration",
+    "candidate": {
+      "name": "Maya",
+      "synthetic": true,
+      "location": "Erie, PA",
+      "interests": ["hands-on work", "problem solving", "technology"],
+      "skills": ["mechanical reasoning", "teamwork", "attention to detail"],
+      "values": ["stability", "visible results", "learning"],
+      "readiness": "Demonstration values only; not a validated assessment."
+    },
+    "roles": [
+      {
+        "id": "onet-hvac",
+        "title": "HVAC Technician",
+        "sourceTitle": "O*NET HVAC occupation overview",
+        "code": "49-9021.00",
+        "reviewedOn": "2026-10-01",
+        "evidence": "HVAC mechanics and installers work on heating, air conditioning, and refrigeration systems."
+      }
+    ]
+  },
+  "energy": {
+    "title": "Energy",
+    "pathway": "Energy career exploration",
+    "candidate": {
+      "name": "Jordan",
+      "synthetic": true,
+      "location": "Erie, PA",
+      "interests": ["hands-on work", "renewable energy", "diagnosing equipment"],
+      "skills": ["mechanical reasoning", "teamwork", "reading diagrams"],
+      "values": ["visible results", "learning", "workplace safety"]
+    },
+    "firstStep": "Pick one role and compare an entry-level job posting with a local training program. Write down one skill you could start building now.",
+    "roles": [
+      {
+        "id": "onet-solar",
+        "title": "Solar Installer",
+        "sourceTitle": "O*NET Solar Photovoltaic Installers",
+        "code": "47-2231.00",
+        "reviewedOn": "2026-12-11",
+        "evidence": "Solar installers assemble, install, or maintain photovoltaic systems on roofs or other structures."
+      },
+      {
+        "id": "onet-hvac",
+        "title": "HVAC & Heat Pump Technician",
+        "sourceTitle": "O*NET Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+        "code": "49-9021.00",
+        "reviewedOn": "2026-12-11",
+        "evidence": "HVAC technicians install or repair heating and cooling systems. The occupation includes work on heat pumps."
+      },
+      {
+        "id": "onet-wind",
+        "title": "Wind Turbine Service Technician",
+        "sourceTitle": "O*NET Wind Turbine Service Technicians",
+        "code": "49-9081.00",
+        "reviewedOn": "2026-12-11",
+        "evidence": "Wind turbine technicians inspect, diagnose, and maintain wind turbine equipment."
+      }
+    ]
+  },
+  "healthcare-support": {
+    "title": "Healthcare Support",
+    "pathway": "Healthcare Support career exploration",
+    "candidate": {
+      "name": "Riley",
+      "synthetic": true,
+      "location": "Erie, PA",
+      "interests": ["helping people", "organizing information", "working with a team"],
+      "skills": ["communication", "attention to detail", "scheduling"],
+      "values": ["service", "stability", "learning"]
+    },
+    "firstStep": "Pick one role and read a local job posting. Write down the training or credential it asks for before comparing programs.",
+    "roles": [
+      {
+        "id": "onet-medical-assistant",
+        "title": "Medical Assistant",
+        "sourceTitle": "O*NET Medical Assistants",
+        "code": "31-9092.00",
+        "reviewedOn": "2026-12-11",
+        "evidence": "Medical assistants support office operations and perform certain clinical duties under a physician’s direction."
+      },
+      {
+        "id": "onet-nursing-assistant",
+        "title": "Nursing Assistant",
+        "sourceTitle": "O*NET Nursing Assistants",
+        "code": "31-1131.00",
+        "reviewedOn": "2026-12-11",
+        "evidence": "Nursing assistants provide or help with basic patient care under licensed nursing staff."
+      },
+      {
+        "id": "onet-medical-receptionist",
+        "title": "Medical Receptionist",
+        "sourceTitle": "O*NET Medical Secretaries and Administrative Assistants",
+        "code": "43-6013.00",
+        "reviewedOn": "2026-12-11",
+        "evidence": "Medical receptionist is a reported job title in this occupation, which includes scheduling and office support in healthcare settings."
+      }
+    ]
+  }
+}
