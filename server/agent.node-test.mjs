@@ -15,3 +15,79 @@ test('request uses server key, fixed synthetic profile and NVIDIA model; returns
 });
 test('provider failure never becomes a fake successful plan', async () => { await assert.rejects(generatePlan({env,fetchImpl:async()=>new Response('secret provider details',{status:401})}), /REQUEST_FAILED/); });
 test('malformed model output fails validation', async () => { await assert.rejects(generatePlan({env,fetchImpl:async()=>new Response(JSON.stringify({choices:[{message:{content:'not JSON'}}]}))})); });
+
+const specialtyCases = [
+  {
+    specialty: 'energy',
+    candidate: 'Jordan',
+    titles: ['Solar Installer', 'HVAC & Heat Pump Technician', 'Wind Turbine Service Technician'],
+    sources: ['onet-solar', 'onet-hvac', 'onet-wind'],
+    excludedSource: 'onet-medical-assistant',
+    guardrail: /Do not give instructions for live electrical work/,
+  },
+  {
+    specialty: 'healthcare-support',
+    candidate: 'Riley',
+    titles: ['Medical Assistant', 'Nursing Assistant', 'Medical Receptionist'],
+    sources: ['onet-medical-assistant', 'onet-nursing-assistant', 'onet-medical-receptionist'],
+    excludedSource: 'onet-solar',
+    guardrail: /Do not provide medical advice/,
+  },
+];
+
+const modelResponse = value => new Response(JSON.stringify({
+  choices: [{ message: { content: JSON.stringify(value) } }],
+}));
+
+for (const fixture of specialtyCases) {
+  test(`${fixture.specialty} sends only its synthetic case and approved occupation evidence`, async () => {
+    const response = {
+      summary: `Career exploration for ${fixture.candidate}.`,
+      fitReasons: ['The example profile shows an interest in this work.'],
+      weeks: [1, 2, 3, 4].map(week => ({
+        week,
+        action: 'Compare the occupation overview with a local job description.',
+        sourceIds: week === 1 ? [fixture.sources[0]] : [],
+      })),
+      mentorQuestions: ['What preparation do nearby employers ask for?'],
+    };
+
+    const result = await generatePlan({
+      env,
+      specialty: fixture.specialty,
+      fetchImpl: async (_url, options) => {
+        const { messages } = JSON.parse(options.body);
+        const request = JSON.parse(messages[1].content);
+        assert.match(messages[0].content, fixture.guardrail);
+        assert.equal(request.context.candidate.name, fixture.candidate);
+        assert.equal(request.context.candidate.synthetic, true);
+        assert.deepEqual(request.roles.map(role => role.title), fixture.titles);
+        assert.deepEqual(request.context.sources.map(source => source.id), fixture.sources);
+        assert.ok(request.firstStep);
+        return modelResponse(response);
+      },
+    });
+
+    assert.equal(result.specialty, fixture.specialty);
+    assert.deepEqual(result.plan, response);
+    assert.deepEqual(result.sources.map(source => source.id), fixture.sources);
+  });
+
+  test(`${fixture.specialty} rejects a model response citing another specialty`, async () => {
+    const response = plan();
+    response.weeks[0].sourceIds = [fixture.excludedSource];
+    await assert.rejects(generatePlan({
+      env,
+      specialty: fixture.specialty,
+      fetchImpl: async () => modelResponse(response),
+    }), /Invalid model plan/);
+  });
+}
+
+test('an unknown specialty cannot reach a provider', async () => {
+  await assert.rejects(generatePlan({
+    env,
+    specialty: 'unlisted-career',
+    fetchImpl: async () => assert.fail('Unexpected model request'),
+  }), /UNKNOWN_SPECIALTY/);
+});
